@@ -20,7 +20,23 @@
                     <a href="{{ route('products.index', ['sort' => 'newest']) }}" class="transition hover:text-[#303c32]">Novidades</a>
                     <a href="#sobre" class="transition hover:text-[#303c32]">A nossa ideia</a>
                 </nav>
-                <a href="{{ route('products.index') }}#colecao" class="rounded-full border border-[#303c32] px-4 py-2 text-xs font-medium transition hover:bg-[#303c32] hover:text-white sm:px-5 sm:text-sm">Explorar loja</a>
+                <div class="flex items-center gap-3">
+                    @auth
+                        <span class="hidden text-sm text-[#5e6258] sm:inline">Olá, {{ auth()->user()->name }}</span>
+                        @if (auth()->user()->role->value === 'administrator')
+                            <a href="{{ route('admin.dashboard') }}" class="text-xs underline underline-offset-4 sm:text-sm">Administração</a>
+                        @else
+                            <a href="{{ route('account.show') }}" class="text-xs underline underline-offset-4 sm:text-sm">A minha conta</a>
+                        @endif
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" class="text-xs underline underline-offset-4 sm:text-sm">Sair</button>
+                        </form>
+                    @else
+                        <a href="{{ route('login') }}" class="text-xs transition hover:text-[#68705f] sm:text-sm">Entrar</a>
+                        <a href="{{ route('register') }}" class="rounded-full border border-[#303c32] px-4 py-2 text-xs font-medium transition hover:bg-[#303c32] hover:text-white sm:px-5 sm:text-sm">Criar conta</a>
+                    @endauth
+                </div>
             </div>
         </header>
 
