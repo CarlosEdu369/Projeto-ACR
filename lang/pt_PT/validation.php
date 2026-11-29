@@ -1,0 +1,42 @@
+<?php
+
+return [
+    'accepted' => 'O campo :attribute tem de ser aceite.',
+    'boolean' => 'O campo :attribute tem de ser verdadeiro ou falso.',
+    'confirmed' => 'A confirmação de :attribute não corresponde.',
+    'email' => 'O campo :attribute tem de ser um endereço de email válido.',
+    'exists' => 'O valor selecionado para :attribute é inválido.',
+    'in' => 'O valor selecionado para :attribute é inválido.',
+    'integer' => 'O campo :attribute tem de ser um número inteiro.',
+    'lowercase' => 'O campo :attribute tem de estar em minúsculas.',
+    'max' => [
+        'array' => 'O campo :attribute não pode ter mais de :max elementos.',
+        'file' => 'O campo :attribute não pode exceder :max kilobytes.',
+        'numeric' => 'O campo :attribute não pode ser superior a :max.',
+        'string' => 'O campo :attribute não pode ter mais de :max caracteres.',
+    ],
+    'min' => [
+        'array' => 'O campo :attribute tem de conter pelo menos :min elementos.',
+        'file' => 'O campo :attribute tem de ter pelo menos :min kilobytes.',
+        'numeric' => 'O campo :attribute tem de ser pelo menos :min.',
+        'string' => 'O campo :attribute tem de ter pelo menos :min caracteres.',
+    ],
+    'numeric' => 'O campo :attribute tem de ser um número.',
+    'required' => 'O campo :attribute é obrigatório.',
+    'string' => 'O campo :attribute tem de ser texto.',
+    'unique' => 'O valor do campo :attribute já está em utilização.',
+    'url' => 'O campo :attribute tem de ser um endereço URL válido.',
+    'attributes' => [
+        'category' => 'categoria',
+        'category_id' => 'categoria',
+        'description' => 'descrição',
+        'email' => 'email',
+        'image_url' => 'URL da imagem',
+        'name' => 'nome',
+        'password' => 'palavra-passe',
+        'price' => 'preço',
+        'search' => 'pesquisa',
+        'sort' => 'ordenação',
+        'stock' => 'stock',
+    ],
+];

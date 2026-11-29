@@ -40,7 +40,19 @@
             </div>
         </header>
 
-        <main>@yield('content')</main>
+        <main>
+            @if (session('success'))
+                <div role="status" class="mx-auto mt-6 max-w-7xl px-5 sm:px-8">
+                    <p class="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">{{ session('success') }}</p>
+                </div>
+            @endif
+            @if (session('error'))
+                <div role="alert" class="mx-auto mt-6 max-w-7xl px-5 sm:px-8">
+                    <p class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900">{{ session('error') }}</p>
+                </div>
+            @endif
+            @yield('content')
+        </main>
 
         <footer id="sobre" class="mt-20 bg-[#303c32] text-white">
             <div class="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-10 sm:flex-row sm:items-end sm:justify-between sm:px-8">
