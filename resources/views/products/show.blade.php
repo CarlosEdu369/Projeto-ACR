@@ -29,7 +29,16 @@
                     <p>{{ $product->description ?: 'Uma peça pensada para trazer conforto e personalidade à sua casa.' }}</p>
                     <p>{{ $product->stock > 0 ? 'Disponível para entrega.' : 'De momento, indisponível.' }}</p>
                 </div>
-                <button type="button" @disabled($product->stock < 1) class="mt-8 w-full rounded-full bg-[#303c32] px-7 py-4 text-sm font-medium text-white transition hover:bg-[#465542] disabled:cursor-not-allowed disabled:bg-[#a2a49b] sm:w-auto">{{ $product->stock > 0 ? 'Adicionar ao cesto' : 'Indisponível' }}</button>
+                <form method="POST" action="{{ route('cart.store', $product) }}" class="mt-8 flex flex-wrap items-end gap-3">
+                    @csrf
+                    <label class="grid gap-2 text-xs font-medium text-[#62655b]">Quantidade
+                        <input type="number" name="quantity" value="{{ old('quantity', 1) }}" min="1" max="99" required @disabled($product->stock < 1) class="w-24 rounded-xl border border-[#e2dfd6] bg-white px-3 py-3 text-sm text-[#252820] outline-none focus:border-[#68705f] disabled:cursor-not-allowed disabled:bg-[#efede7]">
+                    </label>
+                    <button type="submit" @disabled($product->stock < 1) class="rounded-full bg-[#303c32] px-7 py-3.5 text-sm font-medium text-white transition hover:bg-[#465542] disabled:cursor-not-allowed disabled:bg-[#a2a49b]">{{ $product->stock > 0 ? 'Adicionar ao carrinho' : 'Indisponível' }}</button>
+                </form>
+                @error('quantity')
+                    <p class="mt-2 text-sm text-red-700">{{ $message }}</p>
+                @enderror
                 <p class="mt-3 text-xs text-[#85877e]">{{ $product->stock > 0 ? 'Em stock: '.$product->stock.' unidades' : 'Volte em breve para verificar disponibilidade.' }}</p>
                 <a href="{{ route('products.index') }}#colecao" class="mt-8 text-sm underline underline-offset-4">← Voltar à coleção</a>
             </div>

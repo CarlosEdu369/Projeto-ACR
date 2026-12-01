@@ -19,6 +19,6 @@
                 </div>
             </dl>
         </div>
-        <p class="mt-6 text-sm text-[#777b70]">O histórico de compras ficará disponível aqui quando a loja tiver o processo de encomenda.</p>
+        <a href="{{ route('orders.index') }}" class="mt-6 inline-flex rounded-full bg-[#303c32] px-5 py-3 text-sm font-medium text-white transition hover:bg-[#465542]">Ver as minhas encomendas</a>
     </section>
 @endsection

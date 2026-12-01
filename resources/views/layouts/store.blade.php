@@ -21,6 +21,7 @@
                     <a href="#sobre" class="transition hover:text-[#303c32]">A nossa ideia</a>
                 </nav>
                 <div class="flex items-center gap-3">
+                    <a href="{{ route('cart.index') }}" class="text-xs transition hover:text-[#68705f] sm:text-sm">Carrinho <span class="rounded-full bg-[#e9e7df] px-2 py-1">{{ collect(session('cart', []))->sum() }}</span></a>
                     @auth
                         <span class="hidden text-sm text-[#5e6258] sm:inline">Olá, {{ auth()->user()->name }}</span>
                         @if (auth()->user()->role->value === 'administrator')

@@ -6,11 +6,20 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\CartController;
+use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [ProductController::class, 'index'])->name('products.index');
 Route::get('/produtos/{product:slug}', [ProductController::class, 'show'])->name('products.show');
+
+Route::get('/carrinho', [CartController::class, 'index'])->name('cart.index');
+Route::post('/carrinho/{product:slug}', [CartController::class, 'store'])->name('cart.store');
+Route::put('/carrinho/{product}', [CartController::class, 'update'])->name('cart.update');
+Route::delete('/carrinho/{product}', [CartController::class, 'destroy'])->name('cart.destroy');
+Route::delete('/carrinho', [CartController::class, 'clear'])->name('cart.clear');
 
 Route::middleware('guest')->group(function (): void {
     Route::get('/registo', [RegisteredUserController::class, 'create'])->name('register');
@@ -26,6 +35,13 @@ Route::post('/sair', [AuthenticatedSessionController::class, 'destroy'])
 Route::get('/minha-conta', [AccountController::class, 'show'])
     ->middleware(['auth', 'customer'])
     ->name('account.show');
+
+Route::middleware(['auth', 'customer'])->group(function (): void {
+    Route::get('/finalizar', [CheckoutController::class, 'create'])->name('checkout.create');
+    Route::post('/finalizar', [CheckoutController::class, 'store'])->name('checkout.store');
+    Route::get('/minha-conta/encomendas', [OrderController::class, 'index'])->name('orders.index');
+    Route::get('/minha-conta/encomendas/{order}', [OrderController::class, 'show'])->name('orders.show');
+});
 
 Route::get('/administracao', [DashboardController::class, 'index'])
     ->middleware(['auth', 'admin'])
