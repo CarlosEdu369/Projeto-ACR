@@ -1,6 +1,7 @@
 .env
 .env.*
 !.env.example
+aiven-ca.pem
 .git
 .github
 .idea
