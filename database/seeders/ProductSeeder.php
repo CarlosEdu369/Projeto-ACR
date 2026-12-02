@@ -114,7 +114,7 @@ class ProductSeeder extends Seeder
                     $activeProductsCount++;
                 }
 
-                if ($product->image_path === null && $product->image_url === null) {
+                if ($product->image_path === null) {
                     $product->update([
                         'image_url' => $imageUrlsBySlug[$productData['slug']],
                     ]);
