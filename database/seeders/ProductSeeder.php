@@ -52,6 +52,33 @@ class ProductSeeder extends Seeder
             ],
         ];
 
+        $imageUrlsBySlug = [
+            'mesa-de-jantar-aurora' => '/images/products/mesa-aurora.jpg',
+            'mesa-redonda-iris' => '/images/products/mesa-iris.jpg',
+            'mesa-de-centro-nordica' => '/images/products/mesa-centro-nordica.jpg',
+            'mesa-lateral-raiz' => '/images/products/mesa-lateral-raiz.jpg',
+            'cadeira-de-jantar-oliva' => '/images/products/cadeira-oliva.jpg',
+            'poltrona-serena' => '/images/products/poltrona-serena.jpg',
+            'cadeira-de-escritorio-lume' => '/images/products/cadeira-lume.jpg',
+            'banco-alto-linha' => '/images/products/banco-alto-linha.jpg',
+            'sofa-modular-brisa' => '/images/products/sofa-brisa.jpg',
+            'sofa-tres-lugares-horizonte' => '/images/products/sofa-horizonte.jpg',
+            'sofa-cama-refugio' => '/images/products/sofa-refugio.jpg',
+            'chaise-longue-nuvem' => '/images/products/chaise-nuvem.jpg',
+            'cama-de-casal-alba' => '/images/products/cama-alba.jpg',
+            'cama-estofada-ninho' => '/images/products/cama-ninho.jpg',
+            'cama-individual-pinho' => '/images/products/cama-pinho.jpg',
+            'estrado-essencial' => '/images/products/estrado-essencial.jpg',
+            'aparador-raiz' => '/images/products/aparador-raiz.jpg',
+            'estante-modular-linha' => '/images/products/estante-linha.jpg',
+            'comoda-sereno' => '/images/products/comoda-sereno.jpg',
+            'mesa-de-cabeceira-bruma' => '/images/products/mesa-cabeceira-bruma.jpg',
+            'candeeiro-de-pe-luar' => '/images/products/candeeiro-luar.jpg',
+            'candeeiro-de-mesa-areia' => '/images/products/candeeiro-areia.jpg',
+            'candeeiro-suspenso-nordico' => '/images/products/candeeiro-nordico.jpg',
+            'aplique-de-parede-brisa' => '/images/products/aplique-brisa.jpg',
+        ];
+
         foreach ($productsByCategory as $categorySlug => $products) {
             $category = Category::query()->where('slug', $categorySlug)->first();
 
@@ -76,6 +103,7 @@ class ProductSeeder extends Seeder
                         'name' => $productData['name'],
                         'description' => $productData['description'],
                         'price' => $productData['price'],
+                        'image_url' => $imageUrlsBySlug[$productData['slug']],
                         'stock' => 10,
                         'is_active' => true,
                         'is_featured' => $productData['is_featured'],
@@ -84,6 +112,12 @@ class ProductSeeder extends Seeder
 
                 if ($product->wasRecentlyCreated && $product->is_active) {
                     $activeProductsCount++;
+                }
+
+                if ($product->image_path === null && $product->image_url === null) {
+                    $product->update([
+                        'image_url' => $imageUrlsBySlug[$productData['slug']],
+                    ]);
                 }
             }
         }
