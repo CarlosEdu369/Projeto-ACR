@@ -4,9 +4,13 @@ namespace Tests\Feature;
 
 use App\Enums\UserRole;
 use App\Models\Category;
+use App\Models\Order;
+use App\Models\OrderItem;
 use App\Models\Product;
 use App\Models\User;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class AdminProductManagementTest extends TestCase
@@ -104,6 +108,50 @@ class AdminProductManagementTest extends TestCase
             'price' => 'pelo menos 0',
         ]);
         $this->assertDatabaseMissing('products', ['name' => 'Produto inválido']);
+    }
+
+    public function test_administrator_can_upload_a_product_image(): void
+    {
+        Storage::fake('public');
+        $administrator = $this->createAdministrator();
+        $category = Category::factory()->create();
+        $image = UploadedFile::fake()->createWithContent(
+            'mesa.png',
+            base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADUlEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC'),
+        );
+
+        $response = $this->actingAs($administrator)->post(route('admin.products.store'), [
+            'category_id' => $category->id,
+            'name' => 'Mesa com imagem',
+            'price' => '99.00',
+            'stock' => 3,
+            'image' => $image,
+        ]);
+
+        $response->assertRedirectToRoute('admin.products.index');
+        $product = Product::query()->where('name', 'Mesa com imagem')->firstOrFail();
+
+        $this->assertNotNull($product->image_path);
+        $this->assertStringContainsString('/storage/'.$product->image_path, $product->image_url);
+        Storage::disk('public')->assertExists($product->image_path);
+    }
+
+    public function test_deleting_a_product_keeps_an_image_used_by_order_history(): void
+    {
+        Storage::fake('public');
+        $administrator = $this->createAdministrator();
+        $product = Product::factory()->create([
+            'image_path' => 'products/mesa.png',
+            'image_url' => null,
+        ]);
+        Storage::disk('public')->put('products/mesa.png', 'image-content');
+        $order = Order::factory()->create();
+        OrderItem::factory()->for($order)->create(['image_url' => $product->image_url]);
+
+        $response = $this->actingAs($administrator)->delete(route('admin.products.destroy', $product));
+
+        $response->assertRedirectToRoute('admin.products.index');
+        Storage::disk('public')->assertExists('products/mesa.png');
     }
 
     public function test_guest_is_redirected_from_product_management(): void

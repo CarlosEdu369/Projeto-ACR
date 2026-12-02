@@ -13,12 +13,13 @@
             Design intemporal, feito para durar · Entrega gratuita em encomendas superiores a 150 €
         </div>
         <header class="border-b border-[#e6e3db] bg-[#f7f5f0]">
-            <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-5 sm:px-8">
+            <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-3 px-5 py-5 sm:px-8">
                 <a href="{{ route('products.index') }}" class="text-xl font-semibold tracking-[0.2em] sm:text-2xl">CASA FORMA</a>
                 <nav aria-label="Navegação principal" class="hidden items-center gap-8 text-sm text-[#5e6258] md:flex">
                     <a href="{{ route('products.index') }}" class="transition hover:text-[#303c32]">Coleção</a>
                     <a href="{{ route('products.index', ['sort' => 'newest']) }}" class="transition hover:text-[#303c32]">Novidades</a>
                     <a href="#sobre" class="transition hover:text-[#303c32]">A nossa ideia</a>
+                    <a href="{{ route('contact.show') }}" class="transition hover:text-[#303c32]">Contactos</a>
                 </nav>
                 <div class="flex items-center gap-3">
                     <a href="{{ route('cart.index') }}" class="text-xs transition hover:text-[#68705f] sm:text-sm">Carrinho <span class="rounded-full bg-[#e9e7df] px-2 py-1">{{ collect(session('cart', []))->sum() }}</span></a>
@@ -39,6 +40,12 @@
                     @endauth
                 </div>
             </div>
+            <nav aria-label="Navegação móvel" class="flex gap-6 overflow-x-auto border-t border-[#e6e3db] px-5 py-3 text-xs text-[#5e6258] md:hidden">
+                <a href="{{ route('products.index') }}" class="whitespace-nowrap">Coleção</a>
+                <a href="{{ route('products.index', ['sort' => 'newest']) }}" class="whitespace-nowrap">Novidades</a>
+                <a href="#sobre" class="whitespace-nowrap">A nossa ideia</a>
+                <a href="{{ route('contact.show') }}" class="whitespace-nowrap">Contactos</a>
+            </nav>
         </header>
 
         <main>

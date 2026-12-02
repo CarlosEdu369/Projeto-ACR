@@ -8,12 +8,15 @@ use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [ProductController::class, 'index'])->name('products.index');
 Route::get('/produtos/{product:slug}', [ProductController::class, 'show'])->name('products.show');
+Route::get('/contactos', [ContactController::class, 'show'])->name('contact.show');
+Route::post('/contactos', [ContactController::class, 'store'])->middleware('throttle:5,1')->name('contact.store');
 
 Route::get('/carrinho', [CartController::class, 'index'])->name('cart.index');
 Route::post('/carrinho/{product:slug}', [CartController::class, 'store'])->name('cart.store');

@@ -1,6 +1,6 @@
 @php($isEditing = $product !== null)
 
-<form method="POST" action="{{ $isEditing ? route('admin.products.update', $product) : route('admin.products.store') }}" class="mt-7 grid gap-5 rounded-3xl border border-[#e6e3db] bg-white/80 p-5 sm:grid-cols-2 sm:p-8">
+<form method="POST" enctype="multipart/form-data" action="{{ $isEditing ? route('admin.products.update', $product) : route('admin.products.store') }}" class="mt-7 grid gap-5 rounded-3xl border border-[#e6e3db] bg-white/80 p-5 sm:grid-cols-2 sm:p-8">
     @csrf
     @if ($isEditing)
         @method('PUT')
@@ -35,6 +35,17 @@
         <input type="url" name="image_url" value="{{ old('image_url', $product?->image_url) }}" maxlength="255" placeholder="https://..." class="rounded-xl border border-[#e2dfd6] bg-white px-4 py-3 font-normal outline-none focus:border-[#68705f] focus:ring-2 focus:ring-[#68705f]/15">
         @error('image_url')<span class="text-xs font-normal text-red-700">{{ $message }}</span>@enderror
     </label>
+
+    <label class="grid gap-2 text-sm font-medium sm:col-span-2">Carregar imagem <span class="font-normal text-[#85877e]">(JPG, PNG ou WebP; máximo 2 MB)</span>
+        <input type="file" name="image" accept="image/jpeg,image/png,image/webp" class="rounded-xl border border-[#e2dfd6] bg-white px-4 py-3 font-normal file:mr-4 file:rounded-full file:border-0 file:bg-[#e9e7df] file:px-4 file:py-2 file:text-sm">
+        @error('image')<span class="text-xs font-normal text-red-700">{{ $message }}</span>@enderror
+    </label>
+    @if ($product?->image_url)
+        <div class="sm:col-span-2">
+            <p class="mb-2 text-sm font-medium">Imagem atual</p>
+            <img src="{{ $product->image_url }}" alt="{{ $product->name }}" class="h-36 w-36 rounded-xl object-cover">
+        </div>
+    @endif
 
     <label class="grid gap-2 text-sm font-medium sm:col-span-2">Descrição
         <textarea name="description" rows="5" class="rounded-xl border border-[#e2dfd6] bg-white px-4 py-3 font-normal outline-none focus:border-[#68705f] focus:ring-2 focus:ring-[#68705f]/15">{{ old('description', $product?->description) }}</textarea>
