@@ -92,33 +92,36 @@ class ProductSeeder extends Seeder
                 ->count();
 
             foreach ($products as $productData) {
+                $imageUrl = $imageUrlsBySlug[$productData['slug']];
+                $product = Product::query()->where('slug', $productData['slug'])->first();
+
+                if ($product !== null) {
+                    if ($product->image_path === null && $product->image_url !== $imageUrl) {
+                        $product->update([
+                            'image_url' => $imageUrl,
+                        ]);
+                    }
+
+                    continue;
+                }
+
                 if ($activeProductsCount >= 4) {
                     break;
                 }
 
-                $product = Product::query()->firstOrCreate(
-                    ['slug' => $productData['slug']],
-                    [
-                        'category_id' => $category->id,
-                        'name' => $productData['name'],
-                        'description' => $productData['description'],
-                        'price' => $productData['price'],
-                        'image_url' => $imageUrlsBySlug[$productData['slug']],
-                        'stock' => 10,
-                        'is_active' => true,
-                        'is_featured' => $productData['is_featured'],
-                    ],
-                );
+                Product::query()->create([
+                    'category_id' => $category->id,
+                    'name' => $productData['name'],
+                    'slug' => $productData['slug'],
+                    'description' => $productData['description'],
+                    'price' => $productData['price'],
+                    'image_url' => $imageUrl,
+                    'stock' => 10,
+                    'is_active' => true,
+                    'is_featured' => $productData['is_featured'],
+                ]);
 
-                if ($product->wasRecentlyCreated && $product->is_active) {
-                    $activeProductsCount++;
-                }
-
-                if ($product->image_path === null) {
-                    $product->update([
-                        'image_url' => $imageUrlsBySlug[$productData['slug']],
-                    ]);
-                }
+                $activeProductsCount++;
             }
         }
     }
