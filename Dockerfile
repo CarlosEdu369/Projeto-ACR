@@ -13,7 +13,8 @@ FROM php:8.5-apache AS application
 RUN apt-get update \
     && apt-get install -y --no-install-recommends libicu-dev libonig-dev libzip-dev passwd unzip \
     && docker-php-ext-install bcmath intl mbstring pdo_mysql zip \
-    && usermod -a -G 1000 www-data \
+    && groupadd --gid 1000 render-secrets \
+    && usermod -a -G render-secrets www-data \
     && a2enmod rewrite headers \
     && rm -rf /var/lib/apt/lists/*
 
