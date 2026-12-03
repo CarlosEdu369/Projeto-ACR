@@ -75,9 +75,23 @@
                 return;
             }
 
-            if (!cloudName || !uploadPreset || !window.cloudinary) {
+            if (!cloudName) {
                 uploadButton.disabled = true;
-                statusMessage.textContent = 'O carregamento de imagens ainda não está configurado.';
+                statusMessage.textContent = 'Falta configurar CLOUDINARY_CLOUD_NAME no ambiente do site.';
+
+                return;
+            }
+
+            if (!uploadPreset) {
+                uploadButton.disabled = true;
+                statusMessage.textContent = 'Falta configurar CLOUDINARY_UPLOAD_PRESET no ambiente do site.';
+
+                return;
+            }
+
+            if (!window.cloudinary) {
+                uploadButton.disabled = true;
+                statusMessage.textContent = 'O script do Cloudinary não carregou. Verifica a ligação à Internet ou bloqueadores do navegador.';
 
                 return;
             }
