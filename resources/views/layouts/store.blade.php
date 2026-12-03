@@ -71,5 +71,6 @@
                 <p class="text-xs text-white/60">© {{ now()->year }} Casa Forma</p>
             </div>
         </footer>
+        @stack('scripts')
     </body>
 </html>
