@@ -21,7 +21,7 @@
                             <p class="mt-1 text-xs text-[#777b70]">{{ $order->created_at->format('d/m/Y H:i') }} · {{ $order->items_count }} {{ $order->items_count === 1 ? 'artigo' : 'artigos' }}</p>
                         </div>
                         <div class="flex items-center justify-between gap-5 sm:justify-end">
-                            <span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-medium text-amber-900">Pendente</span>
+                            <span class="rounded-full px-3 py-1 text-xs font-medium {{ $order->status === \App\Enums\OrderStatus::Pending ? 'bg-amber-100 text-amber-900' : 'bg-stone-200 text-stone-700' }}">{{ $order->status === \App\Enums\OrderStatus::Pending ? 'Pendente' : 'Cancelada' }}</span>
                             <span class="font-semibold">{{ number_format((float) $order->total, 2, ',', '.') }} €</span>
                             <span aria-hidden="true">→</span>
                         </div>

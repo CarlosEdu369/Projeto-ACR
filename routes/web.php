@@ -44,6 +44,7 @@ Route::middleware(['auth', 'customer'])->group(function (): void {
     Route::post('/finalizar', [CheckoutController::class, 'store'])->name('checkout.store');
     Route::get('/minha-conta/encomendas', [OrderController::class, 'index'])->name('orders.index');
     Route::get('/minha-conta/encomendas/{order}', [OrderController::class, 'show'])->name('orders.show');
+    Route::patch('/minha-conta/encomendas/{order}/cancelar', [OrderController::class, 'cancel'])->name('orders.cancel');
 });
 
 Route::get('/administracao', [DashboardController::class, 'index'])

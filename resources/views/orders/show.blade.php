@@ -11,7 +11,16 @@
                 <h1 class="mt-2 font-serif text-4xl">Encomenda #{{ $order->id }}</h1>
                 <p class="mt-2 text-sm text-[#777b70]">Criada a {{ $order->created_at->format('d/m/Y H:i') }}</p>
             </div>
-            <span class="w-fit rounded-full bg-amber-100 px-4 py-2 text-xs font-medium text-amber-900">Pendente de confirmação</span>
+            <div class="flex flex-col items-start gap-3 sm:items-end">
+                <span class="w-fit rounded-full px-4 py-2 text-xs font-medium {{ $order->status === \App\Enums\OrderStatus::Pending ? 'bg-amber-100 text-amber-900' : 'bg-stone-200 text-stone-700' }}">{{ $order->status === \App\Enums\OrderStatus::Pending ? 'Pendente de confirmação' : 'Cancelada' }}</span>
+                @if ($order->status === \App\Enums\OrderStatus::Pending)
+                    <form method="POST" action="{{ route('orders.cancel', $order) }}" onsubmit="return confirm('Tens a certeza de que queres cancelar esta encomenda?')">
+                        @csrf
+                        @method('PATCH')
+                        <button type="submit" class="rounded-full border border-red-200 px-5 py-2.5 text-sm font-medium text-red-800 transition hover:bg-red-50">Cancelar encomenda</button>
+                    </form>
+                @endif
+            </div>
         </div>
 
         <div class="mt-8 grid gap-6 lg:grid-cols-[1fr_320px]">
