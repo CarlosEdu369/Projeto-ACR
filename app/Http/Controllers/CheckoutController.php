@@ -37,9 +37,9 @@ class CheckoutController extends Controller
         $shippingDetails = $request->validate([
             'shipping_name' => ['required', 'string', 'max:255'],
             'shipping_email' => ['required', 'email', 'max:255'],
-            'shipping_phone' => ['required', 'string', 'max:30'],
+            'shipping_phone' => ['required', 'string', 'regex:/^(?:(?:\+|00)351)?[29][0-9]{8}$/'],
             'shipping_address' => ['required', 'string', 'max:255'],
-            'shipping_postal_code' => ['required', 'string', 'max:20'],
+            'shipping_postal_code' => ['required', 'string', 'regex:/^[0-9]{4}-[0-9]{3}$/'],
             'shipping_city' => ['required', 'string', 'max:100'],
         ]);
 

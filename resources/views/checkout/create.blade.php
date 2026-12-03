@@ -23,7 +23,7 @@
                     @error('shipping_email')<span class="text-xs font-normal text-red-700">{{ $message }}</span>@enderror
                 </label>
                 <label class="grid gap-2 text-sm font-medium">Telefone
-                    <input type="tel" name="shipping_phone" value="{{ old('shipping_phone') }}" required maxlength="30" autocomplete="tel" class="rounded-xl border border-[#e2dfd6] bg-white px-4 py-3 font-normal outline-none focus:border-[#68705f]">
+                    <input type="tel" name="shipping_phone" value="{{ old('shipping_phone') }}" required maxlength="14" pattern="(\+351|00351)?[29][0-9]{8}" inputmode="tel" autocomplete="tel" data-shipping-phone placeholder="912345678 ou +351912345678" title="Introduz um número português com 9 dígitos, opcionalmente precedido de +351." class="rounded-xl border border-[#e2dfd6] bg-white px-4 py-3 font-normal outline-none focus:border-[#68705f]">
                     @error('shipping_phone')<span class="text-xs font-normal text-red-700">{{ $message }}</span>@enderror
                 </label>
                 <label class="grid gap-2 text-sm font-medium sm:col-span-2">Morada
@@ -31,7 +31,7 @@
                     @error('shipping_address')<span class="text-xs font-normal text-red-700">{{ $message }}</span>@enderror
                 </label>
                 <label class="grid gap-2 text-sm font-medium">Código postal
-                    <input type="text" name="shipping_postal_code" value="{{ old('shipping_postal_code') }}" required maxlength="20" autocomplete="postal-code" class="rounded-xl border border-[#e2dfd6] bg-white px-4 py-3 font-normal outline-none focus:border-[#68705f]">
+                    <input type="text" name="shipping_postal_code" value="{{ old('shipping_postal_code') }}" required maxlength="8" pattern="[0-9]{4}-[0-9]{3}" inputmode="numeric" autocomplete="postal-code" data-portuguese-postal-code placeholder="1000-001" title="Introduz o código postal no formato 1234-567." class="rounded-xl border border-[#e2dfd6] bg-white px-4 py-3 font-normal outline-none focus:border-[#68705f]">
                     @error('shipping_postal_code')<span class="text-xs font-normal text-red-700">{{ $message }}</span>@enderror
                 </label>
                 <label class="grid gap-2 text-sm font-medium">Localidade
