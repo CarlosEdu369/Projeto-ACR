@@ -1,0 +1,9 @@
+admin@gmail.com  
+pass: admin123   -> conta administrador
+
+teste231@gmail.com
+pass: teste123  -> conta cliente
+
+url do site: https://projeto-acr.onrender.com
+
+url do GitHub: https://github.com/CarlosEdu369/Projeto-ACR
